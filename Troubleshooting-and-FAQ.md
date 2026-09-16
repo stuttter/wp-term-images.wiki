@@ -9,7 +9,8 @@ Confirm that:
 3. You are using the standard WordPress taxonomy administration screen.
 4. Your account can manage terms in that taxonomy.
 
-A site can also restrict targeted taxonomies through `wp_term_image_get_taxonomies`.
+A site can also change discovery through `wp_term_image_get_taxonomies` or
+remove taxonomy names through `wp_term_image_allowed_taxonomies`.
 
 ## Why does the media modal not open?
 
@@ -22,6 +23,13 @@ The plugin manages term metadata and administration UI; it does not automaticall
 ## Does it create database tables?
 
 No. Assignments are stored in WordPress's term metadata table.
+
+## Why is `image` missing from a REST response?
+
+Confirm that the taxonomy uses a core-compatible REST controller and that no
+site code returns `false` from `wp_term_image_show_in_rest`. The field is nested
+under the response's `meta` object and contains an attachment ID rather than a
+URL.
 
 ## Does removing an assignment delete the media item?
 

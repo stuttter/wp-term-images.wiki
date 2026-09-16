@@ -11,6 +11,8 @@ WP Term Images adds first-class image selection to categories, tags, and other v
 - Image selection inside WordPress Quick Edit.
 - The standard WordPress media modal, limited to images.
 - Native `termmeta` storage under the `image` key.
+- The stored attachment ID in WordPress REST API term responses.
+- Filters for restricting the enhanced taxonomies or disabling REST exposure.
 
 ## Start here
 

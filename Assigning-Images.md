@@ -24,3 +24,7 @@ Select **Remove**, then save or update the term. The plugin deletes the `image` 
 ## Which taxonomies are supported?
 
 By default, all registered taxonomies with `show_ui` enabled are targeted. That commonly includes categories, tags, and public custom taxonomies with administration screens.
+
+Sites can narrow that discovered list with the
+`wp_term_image_allowed_taxonomies` filter. See [Hooks and Filters](Hooks-and-Filters)
+for a complete example.

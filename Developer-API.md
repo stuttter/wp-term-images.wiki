@@ -20,6 +20,24 @@ delete_term_meta( $term_id, 'image' );
 
 Use a valid image attachment ID and perform the capability and intent checks appropriate to your own interface.
 
+## REST API
+
+The `image` metadata field is available in REST responses for supported term
+controllers. Its value is the stored attachment ID, not an image URL:
+
+```json
+{
+  "id": 7,
+  "meta": {
+    "image": 123
+  }
+}
+```
+
+Use the returned ID with the WordPress media REST API or an attachment helper
+appropriate to the consuming application. Sites that do not want to expose the
+field can return `false` from `wp_term_image_show_in_rest`.
+
 ## Main class
 
 `WP_Term_Images` extends the bundled `JJJ\WP\Term\Meta\UI` base class. Its relevant public properties include:
@@ -30,6 +48,10 @@ Use a valid image attachment ID and perform the capability and intent checks app
 - `$taxonomies` — taxonomies selected during initialization.
 - `$has_column` — whether list-table columns are registered.
 - `$has_fields` — whether add/edit fields are registered.
+
+The image implementation registers its metadata as a single integer value and
+opts it into REST responses. The bundled generic base class retains its original
+registration defaults for other subclasses.
 
 The plugin instantiates the class during `init`; most integrations should use the metadata contract and documented filters instead of creating another instance.
 
