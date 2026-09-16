@@ -1,0 +1,1 @@
+[WordPress.org](https://wordpress.org/plugins/wp-term-images/) · [Releases](https://github.com/stuttter/wp-term-images/releases) · [Issues](https://github.com/stuttter/wp-term-images/issues) · [Support](https://wordpress.org/support/plugin/wp-term-images/)
